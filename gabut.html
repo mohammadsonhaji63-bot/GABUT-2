@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biodata Diri - Mohammad Shodikin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f0f0f0;
+      color: #000;
+      margin: 0;
+      padding: 0;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    .dark-mode {
+      background-color: #121212;
+      color: #ffffff;
+    }
+
+    h1 {
+      text-align: center;
+      background-color: #0077b6;
+      color: white;
+      padding: 15px;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .container {
+      width: 80%;
+      max-width: 800px;
+      margin: 30px auto;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: 0.5s;
+    }
+
+    .dark-mode .container {
+      background-color: #1e1e1e;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td {
+      padding: 15px;
+      vertical-align: top;
+    }
+
+    .foto {
+      width: 35%;
+      text-align: center;
+    }
+
+    .foto img {
+      width: 160px;
+      height: 200px;
+      border-radius: 10px;
+      border: 3px solid #0077b6;
+    }
+
+    .biodata {
+      width: 65%;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .toggle-btn {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 25px;
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background-color: #023e8a;
+    }
+
+    .sosmed {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .social-item {
+      text-decoration: none;
+      color: white;
+      background: #0077b6;
+      padding: 10px 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .social-item:hover {
+      transform: scale(1.07);
+    }
+
+    .fb { background: #1877f2; }
+    .ig { background: linear-gradient(45deg, #f09433, #dc2743, #cc2366, #bc1888); }
+    .tt { background: #000; }
+    .yt { background: #ff0000; }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      color: gray;
+    }
+
+    .dark-mode footer {
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 Musik latar dan suara klik -->
+  <audio id="music" src="musiku.mp3" loop></audio>
+  <audio id="clickSound" src="click.mp3"></audio>
+
+  <h1>✨ BIODATA DIRI ✨</h1>
+
+  <button class="toggle-btn" onclick="toggleMode()">🌙 Mode Gelap / ☀️ Terang</button>
+
+  <div class="container">
+    <table>
+      <tr>
+        <td class="biodata">
+          <b>Nama:</b> Mohammad Shodikin<br>
+          <b>NIM:</b> 230101527<br>
+          <b>Kelas:</b> BD<br>
+          <b>Alamat:</b> Tuwiri Wetan, Merakurak, Tuban<br>
+          <b>Umur:</b> 22 Tahun<br>
+          <b>Hobi:</b> Scroll TikTok<br>
+          <b>Cita-cita:</b> Pemain Bola Profesional ⚽
+        </td>
+        <td class="foto">
+          <img src="fotoku.jpg" alt="Foto Diri">
+        </td>
+      </tr>
+    </table>
+
+    <div class="sosmed">
+      <h3>🌐 Temukan Saya di Sosial Media</h3>
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank" class="social-item fb" onclick="playClick()">
+          <i class="fab fa-facebook"></i> FB
+        </a>
+        <a href="https://instagram.com" target="_blank" class="social-item ig" onclick="playClick()">
+          <i class="fab fa-instagram"></i> IG
+        </a>
+        <a href="https://tiktok.com" target="_blank" class="social-item tt" onclick="playClick()">
+          <i class="fab fa-tiktok"></i> TikTok
+        </a>
+        <a href="https://youtube.com" target="_blank" class="social-item yt" onclick="playClick()">
+          <i class="fab fa-youtube"></i> YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 - Biodata Pribadi Mohammad Shodikin</footer>
+
+  <script>
+    const music = document.getElementById("music");
+    const clickSound = document.getElementById("clickSound");
+
+    // 🔈 Jalankan musik setelah klik pertama (dibutuhkan Chrome)
+    document.addEventListener("click", () => {
+      if (music.paused) {
+        music.play().catch(err => console.log("Autoplay diblokir:", err));
+      }
+    }, { once: true });
+
+    function playClick() {
+      clickSound.play();
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+      playClick();
+    }
+  </script>
+</body>
+</html>
